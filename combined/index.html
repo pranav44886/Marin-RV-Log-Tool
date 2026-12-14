@@ -63,7 +63,7 @@ select{width:100%;padding:10px;margin-bottom:8px;border:1px solid var(--border);
   </div>
 </div>
 <main id="app" style="display:none">
-<div class="theme"><button class="thm" data-t="light">&#9728; Light</button><button class="thm" data-t="dark">&#9790; Dark</button><button id="relock">&#128274; Lock</button></div>
+<div class="theme"><button class="thm on" id="themeBtn">&#9728; Light</button><button id="relock">&#128274; Lock</button></div>
 <div class="tabs sites">
   <button class="tab on" id="sMarin">Marin RV Storage</button>
   <button class="tab" id="sPresco">Presco Yard</button>
@@ -115,13 +115,13 @@ select{width:100%;padding:10px;margin-bottom:8px;border:1px solid var(--border);
   // light/dark switch (remembers choice, defaults to device setting)
   function applyTheme(t){
     document.documentElement.setAttribute("data-theme",t);
-    Array.prototype.forEach.call(document.querySelectorAll(".thm"),function(b){b.className="thm"+(b.getAttribute("data-t")===t?" on":"");});
+    $("themeBtn").innerHTML=(t==="dark")?"&#9790; Dark":"&#9728; Light";
     try{localStorage.setItem("logtool-theme",t);}catch(e){}
   }
   var theme="light";
   try{theme=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}catch(e){}
   try{var st=localStorage.getItem("logtool-theme");if(st==="light"||st==="dark")theme=st;}catch(e){}
-  Array.prototype.forEach.call(document.querySelectorAll(".thm"),function(b){b.onclick=function(){applyTheme(b.getAttribute("data-t"));};});
+  $("themeBtn").onclick=function(){applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");};
   applyTheme(theme);
 
   var tf=new Intl.DateTimeFormat("en-US",{timeZone:TZ,hour:"numeric",minute:"2-digit",hour12:true});
