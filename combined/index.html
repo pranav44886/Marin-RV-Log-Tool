@@ -33,7 +33,8 @@ select{width:100%;padding:10px;margin-bottom:8px;border:1px solid var(--border);
 .tr{display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:8px;border:1px solid var(--border);border-radius:8px;font-size:.95rem;font-weight:700;cursor:pointer}
 .tr input{width:22px;height:22px;accent-color:var(--accent)}
 .line{width:100%;background:var(--card);color:var(--text);font-family:inherit;padding:10px;border:1px dashed var(--border);border-radius:8px;margin-top:6px;font-size:.9rem}
-.lock{max-width:640px;margin:0 auto;padding:12px;min-height:100vh;display:flex;align-items:center}
+.lock{max-width:640px;margin:0 auto;padding:12px;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.lock .notice{padding:14px;font-weight:700;font-size:1rem;border-left:6px solid var(--accent);text-align:center}
 .lock .card{width:100%;text-align:center;padding:22px 14px}
 .lock h1{margin:0 0 4px;font-size:1.5rem}
 .lock input{width:100%;padding:14px;margin:14px 0 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;font-size:1.3rem;text-align:center;letter-spacing:.4em}
@@ -47,8 +48,9 @@ select{width:100%;padding:10px;margin-bottom:8px;border:1px solid var(--border);
 </head>
 <body>
 <div class="lock" id="lock">
+  <div class="card notice">This system is using Don't close any tabs</div>
   <div class="card">
-    <h1>Marin RV &amp; Presco Yard</h1>
+    <h1>&#128274; Marin RV &amp; Presco Yard</h1>
     <div class="muted">Enter password to continue</div>
     <input id="pw" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
     <button class="big" id="unlock">Unlock</button>
@@ -56,7 +58,7 @@ select{width:100%;padding:10px;margin-bottom:8px;border:1px solid var(--border);
   </div>
 </div>
 <main id="app" style="display:none">
-<div class="theme"><button class="thm" data-t="light">&#9728; Light</button><button class="thm" data-t="dark">&#9790; Dark</button></div>
+<div class="theme"><button class="thm" data-t="light">&#9728; Light</button><button class="thm" data-t="dark">&#9790; Dark</button><button id="relock">&#128274; Lock</button></div>
 <div class="tabs sites">
   <button class="tab on" id="sMarin">Marin RV Storage</button>
   <button class="tab" id="sPresco">Presco Yard</button>
@@ -194,18 +196,29 @@ select{width:100%;padding:10px;margin-bottom:8px;border:1px solid var(--border);
 
   var PASS="0022";
   function openApp(){$("lock").style.display="none";$("app").style.display="block";}
+  function lockApp(){
+    $("app").style.display="none";
+    $("lock").style.display="flex";
+    $("pw").value="";
+    $("lockerr").textContent="";
+    window.scrollTo(0,0);
+    $("pw").focus();
+  }
   function tryUnlock(){
     if($("pw").value===PASS){openApp();}
     else{$("lockerr").textContent="Wrong password";$("pw").value="";$("pw").focus();}
   }
   $("unlock").onclick=tryUnlock;
   $("pw").onkeydown=function(e){if(e.key==="Enter")tryUnlock();};
+  $("relock").onclick=lockApp;
   try{sessionStorage.removeItem("logtool-ok");}catch(e){}
 
   var start="marin";
   try{var sv=localStorage.getItem("logtool-site");if(sv&&SITES[sv])start=sv;}catch(e){}
   setSite(start);
   setInterval(tick,1000);
+  // always start on the lock page
+  lockApp();
 })();
 </script>
 </body>
