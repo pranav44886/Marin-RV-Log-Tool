@@ -36,6 +36,7 @@ select{width:100%;padding:10px;margin-bottom:8px;border:1px solid var(--border);
 .lock{max-width:640px;margin:0 auto;padding:12px;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .lock .notice{padding:14px;font-weight:700;font-size:1rem;border-left:6px solid var(--accent);text-align:center}
 @property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+.lock .notice .rd{color:#ff2d2d}
 .lock .notice.brk{border:3px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--ang),rgba(255,45,45,0) 0%,rgba(255,45,45,0) 55%,#ff2d2d 85%,#ff2d2d 100%) border-box;animation:runred 1.6s linear infinite,glowred 1s ease-in-out infinite alternate}
 @keyframes runred{to{--ang:360deg}}
 @keyframes glowred{from{box-shadow:0 0 4px rgba(255,45,45,.35)}to{box-shadow:0 0 16px rgba(255,45,45,.85)}}
@@ -52,7 +53,7 @@ select{width:100%;padding:10px;margin-bottom:8px;border:1px solid var(--border);
 </head>
 <body>
 <div class="lock" id="lock">
-  <div class="card notice" id="notice" style="cursor:pointer">This system is using Don't close any tabs</div>
+  <div class="card notice" id="notice" style="cursor:pointer">THIS SYSTEM IS USING DON'T CLOSE ANY TABS</div>
   <div class="card">
     <h1>&#128274; Marin RV &amp; Presco Yard</h1>
     <div class="muted">Enter password to continue</div>
@@ -201,7 +202,7 @@ select{width:100%;padding:10px;margin-bottom:8px;border:1px solid var(--border);
   var PASS="0022";
   function openApp(){
     if(typeof stopBeep==="function")stopBeep();
-    $("notice").textContent="This system is using Don't close any tabs";
+    $("notice").textContent="THIS SYSTEM IS USING DON'T CLOSE ANY TABS";
     $("notice").classList.remove("brk");
     $("lock").style.display="none";$("app").style.display="block";
   }
@@ -220,7 +221,7 @@ select{width:100%;padding:10px;margin-bottom:8px;border:1px solid var(--border);
   $("unlock").onclick=tryUnlock;
   $("pw").onkeydown=function(e){if(e.key==="Enter")tryUnlock();};
   $("relock").onclick=lockApp;
-  var NOTE_A="This system is using Don't close any tabs",NOTE_B="User is on Break don't close any tabs";
+  var NOTE_A="THIS SYSTEM IS USING DON'T CLOSE ANY TABS",NOTE_B="USER IS ON BREAK DON'T CLOSE ANY TABS";
   var actx=null;
   function beep(){
     try{
@@ -242,7 +243,7 @@ select{width:100%;padding:10px;margin-bottom:8px;border:1px solid var(--border);
   function stopBeep(){if(beepTimer){clearInterval(beepTimer);beepTimer=null;}}
   $("notice").onclick=function(){
     var toBreak=(this.textContent===NOTE_A);
-    this.textContent=toBreak?NOTE_B:NOTE_A;
+    if(toBreak){this.innerHTML="USER IS ON <span class=\"rd\">BREAK</span> DON'T CLOSE ANY TABS";}else{this.textContent=NOTE_A;}
     this.classList.toggle("brk",toBreak);
     if(toBreak)startBeep();else stopBeep();
   };
